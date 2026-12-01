@@ -1,0 +1,12 @@
+{
+  // Match Stix : site statique (pas de serveur en ligne).
+  "name": "match-stix",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true
+  // Quand le domaine sera choisi, ajouter par exemple :
+  // "routes": [ { "pattern": "matchstix.xalibur.cc", "custom_domain": true } ]
+}

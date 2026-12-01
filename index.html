@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match Stix — casse-têtes d'allumettes · Match Stix — matchstick puzzles</title>
+<meta name="description" content="Match Stix : déplace des allumettes pour rendre l'égalité vraie. Campagne de 10 mondes, partie rapide et contre la montre. Gratuit, en français et en anglais.">
+<meta property="og:title" content="Match Stix — casse-têtes d'allumettes">
+<meta property="og:description" content="Déplace des allumettes pour rendre l'égalité vraie. Campagne, partie rapide, contre la montre.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a140c">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a140c;--ink-2:#6a4a3a;--paper:#fbf1e1;--night:#2a140c;--gold:#ffc24a;--gold-d:#d98a14;--fire:#ea5a2a;--green:#1f6b50;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;line-height:1.1}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+body[data-lang="fr"] .en{display:none!important}
+body[data-lang="en"] .fr{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.6em;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);cursor:pointer;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn-gold{background:linear-gradient(180deg,#ffe08a,var(--gold));color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+header{position:sticky;top:0;z-index:50;background:rgba(251,241,225,.92);backdrop-filter:blur(10px);border-bottom:2px solid rgba(42,20,12,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:Fredoka;font-weight:700;font-size:1.35rem;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:10px}
+.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:600;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.8}.nav ul a:hover{opacity:1;color:var(--fire)}
+.lang{display:flex;gap:6px}
+.lang button{font:700 .85rem Poppins;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:.3em .8em;cursor:pointer;color:var(--ink)}
+body[data-lang="fr"] .lang .b-fr,body[data-lang="en"] .lang .b-en{background:var(--gold)}
+@media (max-width:760px){.nav ul{display:none}}
+.hero{padding:50px 0 80px;color:#fff;text-align:center;background:linear-gradient(180deg,#6a3320,#2a140c)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:.3em;color:var(--gold);text-shadow:0 5px 0 #000}
+.hero p.lead{font-size:1.15rem;color:#f6dcc0;max-width:34em;margin:0 auto}
+.hero img.eq{width:min(760px,92%);margin:18px auto 0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:26px 0 8px}
+.soon{display:inline-block;margin-top:6px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:.25em .9em;font-weight:600;font-size:.9rem}
+section{padding:80px 0}
+.head{text-align:center;max-width:720px;margin:0 auto 44px}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.3em}
+.head p{color:var(--ink-2);font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:0 8px 0 var(--ink)}
+.card h3{font-size:1.35rem;margin-bottom:.3em}.card p{color:var(--ink-2)}
+.card .n{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;border:3px solid var(--ink);background:var(--gold);font-family:Fredoka;font-weight:700;font-size:1.6rem;margin-bottom:12px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.how{background:#f3dfbf}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:10px}
+.ba figure{background:linear-gradient(180deg,#6a3320,#3a1c10);border:3px solid var(--ink);border-radius:var(--r);padding:16px;box-shadow:0 8px 0 var(--ink);color:#fff;text-align:center}
+.ba figcaption{font-weight:700;margin-top:6px}
+@media (max-width:700px){.ba{grid-template-columns:1fr}}
+.worlds{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.worlds div{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 10px;text-align:center;font-family:Fredoka;font-weight:600;box-shadow:0 5px 0 var(--ink)}
+.worlds b{display:block;font-size:1.8rem;color:var(--fire)}
+@media (max-width:900px){.worlds{grid-template-columns:repeat(2,1fr)}}
+.studio{background:var(--night);color:#fff;text-align:center}
+.studio p{max-width:36em;margin:10px auto 22px;color:#f1d9bd}
+footer{background:#1a0b06;color:#d9bfa6;padding:26px 0;text-align:center;font-size:.9rem}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body data-lang="fr">
+<header><div class="wrap nav">
+  <a class="logo" href="#"><img src="icon-192.png" alt="">Match Stix</a>
+  <ul><li><a href="#jeu"><span class="fr">Le jeu</span><span class="en">The game</span></a></li><li><a href="#modes"><span class="fr">Modes</span><span class="en">Modes</span></a></li><li><a href="#mondes"><span class="fr">Mondes</span><span class="en">Worlds</span></a></li></ul>
+  <div class="lang"><button class="b-fr" onclick="setLang('fr')">FR</button><button class="b-en" onclick="setLang('en')">EN</button></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>MATCH STIX</h1>
+  <p class="lead fr">Cette égalité est fausse… Déplace des allumettes pour la rendre vraie !</p>
+  <p class="lead en">This equation is wrong… Move matchsticks to make it true!</p>
+  <img class="eq" src="img/hero.png" alt="6+4=4">
+  <div class="cta">
+    <a class="btn btn-gold" href="jouer/"><span class="fr">Jouer maintenant</span><span class="en">Play now</span></a>
+    <a class="btn btn-ghost" href="#jeu"><span class="fr">Comment ça marche</span><span class="en">How it works</span></a>
+  </div>
+  <span class="soon fr">Gratuit · Sans compte · Sans publicité · Français et anglais</span>
+  <span class="soon en">Free · No account · No ads · French and English</span>
+</div></div>
+
+<section id="jeu" class="how"><div class="wrap">
+  <div class="head"><h2 class="fr">Un coup, et tout change</h2><h2 class="en">One move changes everything</h2>
+    <p class="fr">Touche une allumette pour la soulever, puis touche une place libre pour la poser. Les chiffres doivent rester valides, et le + devient − quand tu retires son allumette verticale.</p>
+    <p class="en">Tap a matchstick to lift it, then tap a free spot to place it. Digits must stay valid, and the + becomes − when you remove its vertical match.</p></div>
+  <div class="ba">
+    <figure><img src="img/ex-faux.png" alt="9-9=6"><figcaption class="fr">Avant : 9 − 9 = 6 (faux)</figcaption><figcaption class="en">Before: 9 − 9 = 6 (wrong)</figcaption></figure>
+    <figure><img src="img/ex-vrai.png" alt="9-9=0"><figcaption class="fr">Après 1 coup : 9 − 9 = 0 (vrai !)</figcaption><figcaption class="en">After 1 move: 9 − 9 = 0 (true!)</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="modes"><div class="wrap">
+  <div class="head"><h2 class="fr">Trois façons de jouer</h2><h2 class="en">Three ways to play</h2></div>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><h3 class="fr">Campagne</h3><h3 class="en">Campaign</h3><p class="fr">10 mondes de 6 casse-têtes. Gagne jusqu'à 3 étoiles : 3 étoiles si tu réussis sans aucune aide.</p><p class="en">10 worlds of 6 puzzles. Earn up to 3 stars: 3 stars if you solve it with no help.</p></div>
+    <div class="card"><div class="n">2</div><h3 class="fr">Partie rapide</h3><h3 class="en">Quick Play</h3><p class="fr">Choisis 1, 2 ou 3 coups et enchaîne des casse-têtes sans fin.</p><p class="en">Pick 1, 2 or 3 moves and chain endless puzzles.</p></div>
+    <div class="card"><div class="n">3</div><h3 class="fr">Contre la montre</h3><h3 class="en">Time Attack</h3><p class="fr">Résous un maximum d'énigmes avant la fin du temps. Chaque réussite te rapporte des secondes.</p><p class="en">Solve as many puzzles as you can before time runs out. Every solve earns you seconds.</p></div>
+  </div>
+</div></section>
+
+<section id="mondes" class="how"><div class="wrap">
+  <div class="head"><h2 class="fr">10 mondes de feu</h2><h2 class="en">10 worlds of fire</h2>
+    <p class="fr">De 1 coup avec un seul chiffre jusqu'à 3 coups avec de grands nombres.</p><p class="en">From 1 move with a single digit up to 3 moves with big numbers.</p></div>
+  <div class="worlds">
+    <div><b>1</b><span class="fr">Étincelle</span><span class="en">Spark</span></div><div><b>2</b><span class="fr">Petite flamme</span><span class="en">Little Flame</span></div>
+    <div><b>3</b><span class="fr">Feu de camp</span><span class="en">Campfire</span></div><div><b>4</b><span class="fr">Double allumage</span><span class="en">Double Strike</span></div>
+    <div><b>5</b><span class="fr">Chandelle</span><span class="en">Candlelight</span></div><div><b>6</b><span class="fr">Torche</span><span class="en">Torch</span></div>
+    <div><b>7</b><span class="fr">Triple allumage</span><span class="en">Triple Strike</span></div><div><b>8</b><span class="fr">Brasier</span><span class="en">Blaze</span></div>
+    <div><b>9</b><span class="fr">Feu d'artifice</span><span class="en">Fireworks</span></div><div><b>10</b><span class="fr">Volcan</span><span class="en">Volcano</span></div>
+  </div>
+</div></section>
+
+<section class="studio"><div class="wrap">
+  <h2>Xalibur Games</h2>
+  <p class="fr">Match Stix est un jeu du studio Xalibur Games, fait par Francis Labonville au Québec.</p>
+  <p class="en">Match Stix is a game by Xalibur Games, made by Francis Labonville in Quebec.</p>
+  <a class="btn btn-gold" href="mailto:xaliburgames@gmail.com">xaliburgames@gmail.com</a>
+</div></section>
+
+<footer><div class="wrap">© 2026 Xalibur Games · <a href="confidentialite.html"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></div></footer>
+<script>
+function setLang(l){document.body.dataset.lang=l;document.documentElement.lang=(l==="fr"?"fr-CA":"en");try{localStorage.setItem("lang",l)}catch(e){}}
+(function(){var l=null;try{l=localStorage.getItem("lang")}catch(e){}if(!l)l=((navigator.language||"fr").toLowerCase().indexOf("en")===0)?"en":"fr";setLang(l)})();
+</script>
+</body></html>
