@@ -3,123 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Match Stix — casse-têtes d'allumettes · Match Stix — matchstick puzzles</title>
-<meta name="description" content="Match Stix : déplace des allumettes pour rendre l'égalité vraie. Campagne de 10 mondes, partie rapide et contre la montre. Gratuit, en français et en anglais.">
-<meta property="og:title" content="Match Stix — casse-têtes d'allumettes">
-<meta property="og:description" content="Déplace des allumettes pour rendre l'égalité vraie. Campagne, partie rapide, contre la montre.">
+<title>Match Stix — le jeu de motifs de bâtonnets · the stick pattern game</title>
+<meta name="description" content="Six bâtonnets, 3 coups par tour, 55 cartes à reproduire. Contre l'ordinateur ou entre amis, solitaire en 10 tours, 60 défis. Gratuit, en français et en anglais.">
+<meta property="og:title" content="Match Stix — le jeu de motifs de bâtonnets">
+<meta property="og:description" content="Ajoute, retire ou déplace un bâtonnet : reproduis le motif de ta carte !">
 <meta property="og:image" content="og-image.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2a140c">
+<meta name="theme-color" content="#14123a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a140c;--ink-2:#6a4a3a;--paper:#fbf1e1;--night:#2a140c;--gold:#ffc24a;--gold-d:#d98a14;--fire:#ea5a2a;--green:#1f6b50;--r:22px}
+:root{--bg:#14123a;--bg2:#1c1a52;--panel:#221f63;--line:#3b37a0;--gold:#ffd678;--gold2:#ffb62e;--red:#ff5a4a;--cyan:#5be3ff;--txt:#e9ecff;--mut:#aab0e6;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.65;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;line-height:1.1}
-.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 body[data-lang="fr"] .en{display:none!important}
 body[data-lang="en"] .fr{display:none!important}
-.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.6em;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);cursor:pointer;font-size:1rem;transition:transform .15s,box-shadow .15s}
-.btn-gold{background:linear-gradient(180deg,#ffe08a,var(--gold));color:var(--ink);box-shadow:0 6px 0 var(--ink)}
-.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink)}
-.btn:hover{transform:translateY(-2px)}
-header{position:sticky;top:0;z-index:50;background:rgba(251,241,225,.92);backdrop-filter:blur(10px);border-bottom:2px solid rgba(42,20,12,.1)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.8em;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1.02rem;transition:transform .15s,box-shadow .15s}
+.btn-gold{background:linear-gradient(180deg,#ffe49a,var(--gold2));color:#2a1a00;box-shadow:0 0 0 3px #ffefc0 inset,0 10px 30px rgba(255,182,46,.35)}
+.btn-ghost{background:rgba(255,255,255,.07);color:var(--txt);box-shadow:0 0 0 2px var(--line) inset}
+.btn:hover{transform:translateY(-3px)}
+header{position:sticky;top:0;z-index:50;background:rgba(20,18,58,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
-.logo{display:flex;align-items:center;gap:.55rem;font-family:Fredoka;font-weight:700;font-size:1.35rem;text-decoration:none}
-.logo img{width:40px;height:40px;border-radius:10px}
-.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:600;font-size:.95rem}
-.nav ul a{text-decoration:none;opacity:.8}.nav ul a:hover{opacity:1;color:var(--fire)}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:Fredoka;font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--gold)}
+.logo img{width:38px;height:38px;border-radius:10px}
+.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--mut)}.nav ul a:hover{color:var(--gold)}
 .lang{display:flex;gap:6px}
-.lang button{font:700 .85rem Poppins;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:.3em .8em;cursor:pointer;color:var(--ink)}
-body[data-lang="fr"] .lang .b-fr,body[data-lang="en"] .lang .b-en{background:var(--gold)}
+.lang button{font:600 .82rem Poppins;border:1px solid var(--line);background:transparent;border-radius:999px;padding:.3em .85em;cursor:pointer;color:var(--txt)}
+body[data-lang="fr"] .lang .b-fr,body[data-lang="en"] .lang .b-en{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
 @media (max-width:760px){.nav ul{display:none}}
-.hero{padding:50px 0 80px;color:#fff;text-align:center;background:linear-gradient(180deg,#6a3320,#2a140c)}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:.3em;color:var(--gold);text-shadow:0 5px 0 #000}
-.hero p.lead{font-size:1.15rem;color:#f6dcc0;max-width:34em;margin:0 auto}
-.hero img.eq{width:min(760px,92%);margin:18px auto 0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
-.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:26px 0 8px}
-.soon{display:inline-block;margin-top:6px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:.25em .9em;font-weight:600;font-size:.9rem}
-section{padding:80px 0}
-.head{text-align:center;max-width:720px;margin:0 auto 44px}
-.head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.3em}
-.head p{color:var(--ink-2);font-size:1.05rem}
+.hero{position:relative;padding:70px 0 90px;overflow:hidden;background:radial-gradient(900px 500px at 75% 30%,rgba(91,227,255,.16),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(255,90,74,.15),transparent 60%),linear-gradient(180deg,#1c1a52,#14123a)}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--gold);text-shadow:0 0 30px rgba(255,214,120,.35);margin-bottom:.25em}
+.hero .lead{font-size:1.2rem;color:var(--mut);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:.25em .9em;font-size:.85rem;color:var(--mut);background:rgba(255,255,255,.04)}
+.board{background:linear-gradient(160deg,var(--panel),#181650);border:2px solid var(--line);border-radius:32px;padding:18px;box-shadow:0 0 60px rgba(91,227,255,.18),0 30px 60px rgba(0,0,0,.4);transform:rotate(2deg)}
+.board svg{width:100%;filter:drop-shadow(0 0 14px rgba(255,90,74,.5))}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr;text-align:center}.hero .lead{margin:auto}.cta,.tags{justify-content:center}.board{max-width:360px;margin:auto}}
+section{padding:84px 0}
+.head{text-align:center;max-width:740px;margin:0 auto 46px}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.3em;color:var(--gold)}
+.head p{color:var(--mut);font-size:1.05rem}
+.alt{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center}
+.step .fig{background:#14123a;border-radius:16px;padding:10px;margin-bottom:16px}
+.step .fig svg{width:min(190px,100%);margin:auto}
+.step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#2a1a00;font-family:Fredoka;font-weight:700;margin-bottom:8px}
+.step h3{font-size:1.25rem;margin-bottom:.3em}.step p{color:var(--mut);font-size:.96rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.rules div{border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;background:rgba(255,255,255,.03)}
+.rules b{display:block;font-family:Fredoka;font-size:2.2rem;color:var(--cyan)}
+.rules span{color:var(--mut);font-size:.92rem}
+@media (max-width:900px){.rules{grid-template-columns:repeat(2,1fr)}}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:0 8px 0 var(--ink)}
-.card h3{font-size:1.35rem;margin-bottom:.3em}.card p{color:var(--ink-2)}
-.card .n{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;border:3px solid var(--ink);background:var(--gold);font-family:Fredoka;font-weight:700;font-size:1.6rem;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{font-size:1.3rem;margin-bottom:.35em;color:var(--gold)}.card p{color:var(--mut)}
+.card .ic{font-size:2rem;margin-bottom:8px}
 @media (max-width:900px){.cards{grid-template-columns:1fr}}
-.how{background:#f3dfbf}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:10px}
-.ba figure{background:linear-gradient(180deg,#6a3320,#3a1c10);border:3px solid var(--ink);border-radius:var(--r);padding:16px;box-shadow:0 8px 0 var(--ink);color:#fff;text-align:center}
-.ba figcaption{font-weight:700;margin-top:6px}
-@media (max-width:700px){.ba{grid-template-columns:1fr}}
-.worlds{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.worlds div{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 10px;text-align:center;font-family:Fredoka;font-weight:600;box-shadow:0 5px 0 var(--ink)}
-.worlds b{display:block;font-size:1.8rem;color:var(--fire)}
-@media (max-width:900px){.worlds{grid-template-columns:repeat(2,1fr)}}
-.studio{background:var(--night);color:#fff;text-align:center}
-.studio p{max-width:36em;margin:10px auto 22px;color:#f1d9bd}
-footer{background:#1a0b06;color:#d9bfa6;padding:26px 0;text-align:center;font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:linear-gradient(180deg,#fdf6e6,#efe0bd);border-radius:18px;padding:8px;box-shadow:0 14px 28px rgba(0,0,0,.35);aspect-ratio:3/4;display:grid;place-items:center}
+.pc svg{width:100%}
+.pc:nth-child(odd){transform:rotate(-2deg)}.pc:nth-child(even){transform:rotate(2deg)}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}}
+.studio{text-align:center;background:linear-gradient(180deg,var(--bg2),#0e0c2c)}
+.studio p{max-width:36em;margin:10px auto 24px;color:var(--mut)}
+.studio h2{color:var(--gold);font-size:2rem}
+footer{background:#0b0a24;color:var(--mut);padding:26px 0;text-align:center;font-size:.9rem}
 footer a{color:var(--gold)}
 </style>
 </head>
 <body data-lang="fr">
 <header><div class="wrap nav">
   <a class="logo" href="#"><img src="icon-192.png" alt="">Match Stix</a>
-  <ul><li><a href="#jeu"><span class="fr">Le jeu</span><span class="en">The game</span></a></li><li><a href="#modes"><span class="fr">Modes</span><span class="en">Modes</span></a></li><li><a href="#mondes"><span class="fr">Mondes</span><span class="en">Worlds</span></a></li></ul>
+  <ul><li><a href="#jeu"><span class="fr">Comment jouer</span><span class="en">How to play</span></a></li><li><a href="#modes"><span class="fr">Modes</span><span class="en">Modes</span></a></li><li><a href="#cartes"><span class="fr">Cartes</span><span class="en">Cards</span></a></li></ul>
   <div class="lang"><button class="b-fr" onclick="setLang('fr')">FR</button><button class="b-en" onclick="setLang('en')">EN</button></div>
 </div></header>
 
-<div class="hero"><div class="wrap">
-  <h1>MATCH STIX</h1>
-  <p class="lead fr">Cette égalité est fausse… Déplace des allumettes pour la rendre vraie !</p>
-  <p class="lead en">This equation is wrong… Move matchsticks to make it true!</p>
-  <img class="eq" src="img/hero.png" alt="6+4=4">
-  <div class="cta">
-    <a class="btn btn-gold" href="jouer/"><span class="fr">Jouer maintenant</span><span class="en">Play now</span></a>
-    <a class="btn btn-ghost" href="#jeu"><span class="fr">Comment ça marche</span><span class="en">How it works</span></a>
+<div class="hero"><div class="wrap grid">
+  <div>
+    <h1>MATCH STIX</h1>
+    <p class="lead fr">Six bâtonnets rouges, trois coups par tour. Reproduis les motifs de tes cartes avant tes adversaires !</p>
+    <p class="lead en">Six red sticks, three moves per turn. Recreate the patterns on your cards before your opponents do!</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="jouer/"><span class="fr">Jouer maintenant</span><span class="en">Play now</span></a>
+      <a class="btn btn-ghost" href="#jeu"><span class="fr">Comment ça marche</span><span class="en">How it works</span></a>
+    </div>
+    <div class="tags fr"><span>Gratuit</span><span>Sans compte</span><span>Sans publicité</span><span>FR · EN</span></div>
+    <div class="tags en"><span>Free</span><span>No account</span><span>No ads</span><span>FR · EN</span></div>
   </div>
-  <span class="soon fr">Gratuit · Sans compte · Sans publicité · Français et anglais</span>
-  <span class="soon en">Free · No account · No ads · French and English</span>
+  <div class="board"><svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="210.0" y1="210.0" x2="380.0" y2="210.0" stroke="#a81f1a" stroke-width="29.0" stroke-linecap="round"/><line x1="210.0" y1="210.0" x2="380.0" y2="210.0" stroke="#ff5a4a" stroke-width="26.0" stroke-linecap="round"/><line x1="210.0" y1="210.0" x2="210.0" y2="380.0" stroke="#a81f1a" stroke-width="29.0" stroke-linecap="round"/><line x1="210.0" y1="210.0" x2="210.0" y2="380.0" stroke="#ff5a4a" stroke-width="26.0" stroke-linecap="round"/><line x1="40.0" y1="380.0" x2="210.0" y2="380.0" stroke="#a81f1a" stroke-width="29.0" stroke-linecap="round"/><line x1="40.0" y1="380.0" x2="210.0" y2="380.0" stroke="#ff5a4a" stroke-width="26.0" stroke-linecap="round"/><line x1="210.0" y1="40.0" x2="210.0" y2="210.0" stroke="#a81f1a" stroke-width="29.0" stroke-linecap="round"/><line x1="210.0" y1="40.0" x2="210.0" y2="210.0" stroke="#ff5a4a" stroke-width="26.0" stroke-linecap="round"/><line x1="40.0" y1="210.0" x2="210.0" y2="210.0" stroke="#a81f1a" stroke-width="29.0" stroke-linecap="round"/><line x1="40.0" y1="210.0" x2="210.0" y2="210.0" stroke="#ff5a4a" stroke-width="26.0" stroke-linecap="round"/><line x1="210.0" y1="40.0" x2="380.0" y2="40.0" stroke="#a81f1a" stroke-width="29.0" stroke-linecap="round"/><line x1="210.0" y1="40.0" x2="380.0" y2="40.0" stroke="#ff5a4a" stroke-width="26.0" stroke-linecap="round"/></svg></div>
 </div></div>
 
-<section id="jeu" class="how"><div class="wrap">
-  <div class="head"><h2 class="fr">Un coup, et tout change</h2><h2 class="en">One move changes everything</h2>
-    <p class="fr">Touche une allumette pour la soulever, puis touche une place libre pour la poser. Les chiffres doivent rester valides, et le + devient − quand tu retires son allumette verticale.</p>
-    <p class="en">Tap a matchstick to lift it, then tap a free spot to place it. Digits must stay valid, and the + becomes − when you remove its vertical match.</p></div>
-  <div class="ba">
-    <figure><img src="img/ex-faux.png" alt="9-9=6"><figcaption class="fr">Avant : 9 − 9 = 6 (faux)</figcaption><figcaption class="en">Before: 9 − 9 = 6 (wrong)</figcaption></figure>
-    <figure><img src="img/ex-vrai.png" alt="9-9=0"><figcaption class="fr">Après 1 coup : 9 − 9 = 0 (vrai !)</figcaption><figcaption class="en">After 1 move: 9 − 9 = 0 (true!)</figcaption></figure>
+<section id="jeu"><div class="wrap">
+  <div class="head"><h2 class="fr">Simple à apprendre, difficile à maîtriser</h2><h2 class="en">Easy to learn, hard to master</h2>
+    <p class="fr">Chaque joueur a 4 cartes visibles. Transforme la forme au centre pour qu'elle ressemble à l'une d'elles.</p>
+    <p class="en">Every player has 4 face-up cards. Transform the shape in the middle until it matches one of them.</p></div>
+  <div class="steps">
+    <div class="step"><div class="fig"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="14.0" y1="82.8" x2="48.4" y2="82.8" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="82.8" x2="48.4" y2="82.8" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="48.4" y1="82.8" x2="82.8" y2="82.8" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="48.4" y1="82.8" x2="82.8" y2="82.8" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="82.8" y1="82.8" x2="117.2" y2="82.8" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="82.8" y1="82.8" x2="117.2" y2="82.8" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="117.2" y1="82.8" x2="151.6" y2="82.8" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="117.2" y1="82.8" x2="151.6" y2="82.8" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="151.6" y1="82.8" x2="186.0" y2="82.8" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="151.6" y1="82.8" x2="186.0" y2="82.8" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="n">1</div>
+      <h3 class="fr">Pars de la forme</h3><h3 class="en">Start from the shape</h3>
+      <p class="fr">5 bâtonnets bout à bout, le 6e attend dans la réserve.</p><p class="en">5 sticks laid end to end, the 6th waits in the reserve.</p></div>
+    <div class="step"><div class="fig"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="42.7" y1="186.0" x2="100.0" y2="186.0" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="42.7" y1="186.0" x2="100.0" y2="186.0" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="100.0" y1="128.7" x2="100.0" y2="186.0" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="100.0" y1="128.7" x2="100.0" y2="186.0" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="100.0" y1="71.3" x2="100.0" y2="128.7" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="100.0" y1="71.3" x2="100.0" y2="128.7" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="100.0" y1="14.0" x2="100.0" y2="71.3" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="100.0" y1="14.0" x2="100.0" y2="71.3" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="100.0" y1="14.0" x2="157.3" y2="14.0" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="100.0" y1="14.0" x2="157.3" y2="14.0" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/></svg></div><div class="n">2</div>
+      <h3 class="fr">Joue jusqu'à 3 coups</h3><h3 class="en">Play up to 3 moves</h3>
+      <p class="fr">Ajoute, retire ou déplace un bâtonnet. La forme ne doit jamais se couper en deux.</p><p class="en">Add, remove or move a stick. The shape must never split in two.</p></div>
+    <div class="step"><div class="fig"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="100.0" y1="128.7" x2="157.3" y2="128.7" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="100.0" y1="128.7" x2="157.3" y2="128.7" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="42.7" y1="128.7" x2="100.0" y2="128.7" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="42.7" y1="128.7" x2="100.0" y2="128.7" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="157.3" y1="71.3" x2="157.3" y2="128.7" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="157.3" y1="71.3" x2="157.3" y2="128.7" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="157.3" y1="14.0" x2="157.3" y2="71.3" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="157.3" y1="14.0" x2="157.3" y2="71.3" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="100.0" y1="128.7" x2="100.0" y2="186.0" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="100.0" y1="128.7" x2="100.0" y2="186.0" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/><line x1="42.7" y1="186.0" x2="100.0" y2="186.0" stroke="#a81f1a" stroke-width="12.2" stroke-linecap="round"/><line x1="42.7" y1="186.0" x2="100.0" y2="186.0" stroke="#ff5a4a" stroke-width="9.2" stroke-linecap="round"/></svg></div><div class="n">3</div>
+      <h3 class="fr">Gagne la carte</h3><h3 class="en">Win the card</h3>
+      <p class="fr">Même tournée, la forme égale ta carte : elle est à toi ! Tu peux en gagner plusieurs par tour.</p><p class="en">Even rotated, the shape equals your card: it's yours! You can win several in one turn.</p></div>
   </div>
+  <div class="rules">
+    <div><b>6</b><span class="fr">bâtonnets</span><span class="en">sticks</span></div>
+    <div><b>55</b><span class="fr">cartes</span><span class="en">cards</span></div>
+    <div><b>3</b><span class="fr">coups par tour</span><span class="en">moves per turn</span></div>
+    <div><b>1–4</b><span class="fr">joueurs</span><span class="en">players</span></div>
+  </div>
+  <p class="head fr" style="margin:34px auto 0"><span style="color:var(--mut)">Réussis toutes tes cartes d'un tour et pioche une carte bonus. La partie finit quand la pioche est vide : le plus de cartes gagne.</span></p>
+  <p class="head en" style="margin:34px auto 0"><span style="color:var(--mut)">Complete every card in one turn and draw a bonus card. The game ends when the deck is empty: most cards wins.</span></p>
 </div></section>
 
-<section id="modes"><div class="wrap">
-  <div class="head"><h2 class="fr">Trois façons de jouer</h2><h2 class="en">Three ways to play</h2></div>
+<section id="modes" class="alt"><div class="wrap">
+  <div class="head"><h2 class="fr">Plein de façons de jouer</h2><h2 class="en">Lots of ways to play</h2></div>
   <div class="cards">
-    <div class="card"><div class="n">1</div><h3 class="fr">Campagne</h3><h3 class="en">Campaign</h3><p class="fr">10 mondes de 6 casse-têtes. Gagne jusqu'à 3 étoiles : 3 étoiles si tu réussis sans aucune aide.</p><p class="en">10 worlds of 6 puzzles. Earn up to 3 stars: 3 stars if you solve it with no help.</p></div>
-    <div class="card"><div class="n">2</div><h3 class="fr">Partie rapide</h3><h3 class="en">Quick Play</h3><p class="fr">Choisis 1, 2 ou 3 coups et enchaîne des casse-têtes sans fin.</p><p class="en">Pick 1, 2 or 3 moves and chain endless puzzles.</p></div>
-    <div class="card"><div class="n">3</div><h3 class="fr">Contre la montre</h3><h3 class="en">Time Attack</h3><p class="fr">Résous un maximum d'énigmes avant la fin du temps. Chaque réussite te rapporte des secondes.</p><p class="en">Solve as many puzzles as you can before time runs out. Every solve earns you seconds.</p></div>
+    <div class="card"><div class="ic">🎲</div><h3 class="fr">Classique</h3><h3 class="en">Classic</h3><p class="fr">2 à 4 joueurs : contre l'ordinateur (facile, normal, difficile) ou à plusieurs sur le même appareil.</p><p class="en">2 to 4 players: against the computer (easy, normal, hard) or together on the same device.</p></div>
+    <div class="card"><div class="ic">🧠</div><h3 class="fr">Solitaire</h3><h3 class="en">Solitaire</h3><p class="fr">40 cartes, 10 tours, 4 cartes et 3 coups par tour. Vise « incroyable » avec 31 cartes ou plus !</p><p class="en">40 cards, 10 turns, 4 cards and 3 moves per turn. Aim for "incredible" with 31 cards or more!</p></div>
+    <div class="card"><div class="ic">⭐</div><h3 class="fr">Défis</h3><h3 class="en">Challenges</h3><p class="fr">60 défis : atteins le motif cible en un minimum de coups pour gagner 3 étoiles.</p><p class="en">60 challenges: reach the target pattern in as few moves as you can for 3 stars.</p></div>
   </div>
+  <p class="head fr" style="margin:34px auto 0"><span style="color:var(--mut)">Bonus : les casse-têtes d'équations d'allumettes sont toujours là, avec campagne, partie rapide et contre la montre.</span></p>
+  <p class="head en" style="margin:34px auto 0"><span style="color:var(--mut)">Bonus: the matchstick equation puzzles are still here, with campaign, quick play and time attack.</span></p>
 </div></section>
 
-<section id="mondes" class="how"><div class="wrap">
-  <div class="head"><h2 class="fr">10 mondes de feu</h2><h2 class="en">10 worlds of fire</h2>
-    <p class="fr">De 1 coup avec un seul chiffre jusqu'à 3 coups avec de grands nombres.</p><p class="en">From 1 move with a single digit up to 3 moves with big numbers.</p></div>
-  <div class="worlds">
-    <div><b>1</b><span class="fr">Étincelle</span><span class="en">Spark</span></div><div><b>2</b><span class="fr">Petite flamme</span><span class="en">Little Flame</span></div>
-    <div><b>3</b><span class="fr">Feu de camp</span><span class="en">Campfire</span></div><div><b>4</b><span class="fr">Double allumage</span><span class="en">Double Strike</span></div>
-    <div><b>5</b><span class="fr">Chandelle</span><span class="en">Candlelight</span></div><div><b>6</b><span class="fr">Torche</span><span class="en">Torch</span></div>
-    <div><b>7</b><span class="fr">Triple allumage</span><span class="en">Triple Strike</span></div><div><b>8</b><span class="fr">Brasier</span><span class="en">Blaze</span></div>
-    <div><b>9</b><span class="fr">Feu d'artifice</span><span class="en">Fireworks</span></div><div><b>10</b><span class="fr">Volcan</span><span class="en">Volcano</span></div>
-  </div>
+<section id="cartes"><div class="wrap">
+  <div class="head"><h2 class="fr">55 cartes à découvrir</h2><h2 class="en">55 cards to discover</h2>
+    <p class="fr">Collectionne-les toutes et débloque de nouveaux styles de bâtonnets.</p><p class="en">Collect them all and unlock new stick styles.</p></div>
+  <div class="gal"><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="88.7" y1="70.0" x2="88.7" y2="107.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="88.7" y1="70.0" x2="88.7" y2="107.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="51.3" y1="70.0" x2="88.7" y2="70.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="51.3" y1="70.0" x2="88.7" y2="70.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="88.7" y1="32.7" x2="88.7" y2="70.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="88.7" y1="32.7" x2="88.7" y2="70.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="88.7" y1="70.0" x2="126.0" y2="70.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="88.7" y1="70.0" x2="126.0" y2="70.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="14.0" y1="70.0" x2="51.3" y2="70.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="70.0" x2="51.3" y2="70.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="126.0" y1="70.0" x2="126.0" y2="107.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="126.0" y1="70.0" x2="126.0" y2="107.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="14.0" y1="51.3" x2="51.3" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="51.3" x2="51.3" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="88.7" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="88.7" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="51.3" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="51.3" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="88.7" y1="51.3" x2="126.0" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="88.7" y1="51.3" x2="126.0" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="126.0" y1="51.3" x2="126.0" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="126.0" y1="51.3" x2="126.0" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="51.3" y1="51.3" x2="88.7" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="88.7" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="51.3" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="51.3" y1="51.3" x2="51.3" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="88.7" y1="51.3" x2="88.7" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="88.7" y1="51.3" x2="88.7" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="88.7" y1="51.3" x2="126.0" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="88.7" y1="51.3" x2="126.0" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="14.0" y1="51.3" x2="51.3" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="51.3" x2="51.3" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="56.0" y1="42.0" x2="84.0" y2="42.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="56.0" y1="42.0" x2="84.0" y2="42.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="84.0" y1="14.0" x2="84.0" y2="42.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="84.0" y1="14.0" x2="84.0" y2="42.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="56.0" y1="14.0" x2="84.0" y2="14.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="56.0" y1="14.0" x2="84.0" y2="14.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="56.0" y1="42.0" x2="56.0" y2="70.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="56.0" y1="42.0" x2="56.0" y2="70.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="56.0" y1="70.0" x2="56.0" y2="98.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="56.0" y1="70.0" x2="56.0" y2="98.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="56.0" y1="98.0" x2="56.0" y2="126.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="56.0" y1="98.0" x2="56.0" y2="126.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="70.0" y1="88.7" x2="107.3" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="88.7" x2="107.3" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="32.7" y1="88.7" x2="70.0" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="32.7" y1="88.7" x2="70.0" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="107.3" y1="51.3" x2="107.3" y2="88.7" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="107.3" y1="51.3" x2="107.3" y2="88.7" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="107.3" y1="14.0" x2="107.3" y2="51.3" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="107.3" y1="14.0" x2="107.3" y2="51.3" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="70.0" y1="88.7" x2="70.0" y2="126.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="88.7" x2="70.0" y2="126.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="32.7" y1="126.0" x2="70.0" y2="126.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="32.7" y1="126.0" x2="70.0" y2="126.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="70.0" y1="70.0" x2="126.0" y2="70.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="70.0" y1="70.0" x2="126.0" y2="70.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="70.0" x2="70.0" y2="126.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="70.0" y1="70.0" x2="70.0" y2="126.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="126.0" x2="70.0" y2="126.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="14.0" y1="126.0" x2="70.0" y2="126.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="14.0" x2="70.0" y2="70.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="70.0" y1="14.0" x2="70.0" y2="70.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="70.0" x2="70.0" y2="70.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="14.0" y1="70.0" x2="70.0" y2="70.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="14.0" x2="126.0" y2="14.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="70.0" y1="14.0" x2="126.0" y2="14.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="42.0" y1="56.0" x2="70.0" y2="56.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="42.0" y1="56.0" x2="70.0" y2="56.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="70.0" y1="56.0" x2="70.0" y2="84.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="56.0" x2="70.0" y2="84.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="70.0" y1="56.0" x2="98.0" y2="56.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="70.0" y1="56.0" x2="98.0" y2="56.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="98.0" y1="56.0" x2="126.0" y2="56.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="98.0" y1="56.0" x2="126.0" y2="56.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="14.0" y1="56.0" x2="42.0" y2="56.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="56.0" x2="42.0" y2="56.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/><line x1="126.0" y1="56.0" x2="126.0" y2="84.0" stroke="#a81f1a" stroke-width="9.0" stroke-linecap="round"/><line x1="126.0" y1="56.0" x2="126.0" y2="84.0" stroke="#ff5a4a" stroke-width="6.0" stroke-linecap="round"/></svg></div><div class="pc"><svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="70.0" y1="98.0" x2="126.0" y2="98.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="70.0" y1="98.0" x2="126.0" y2="98.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="126.0" y1="42.0" x2="126.0" y2="98.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="126.0" y1="42.0" x2="126.0" y2="98.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="98.0" x2="70.0" y2="98.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="14.0" y1="98.0" x2="70.0" y2="98.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="42.0" x2="14.0" y2="98.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="14.0" y1="42.0" x2="14.0" y2="98.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/><line x1="14.0" y1="42.0" x2="70.0" y2="42.0" stroke="#a81f1a" stroke-width="12.0" stroke-linecap="round"/><line x1="14.0" y1="42.0" x2="70.0" y2="42.0" stroke="#ff5a4a" stroke-width="9.0" stroke-linecap="round"/></svg></div></div>
 </div></section>
 
 <section class="studio"><div class="wrap">
